@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MINECRAFT — SevTech: Ages Complete 10-Page Encyclopedia</title>
+
+  <!-- Minecraft Pixel Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       1. BASIC PAGE SETUP & FONTS
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #141414;
+      color: #e6e6e6;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #58b8ff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    a:hover {
+      color: #8cd1ff;
+      text-decoration: underline;
+    }
+
+    .mc-title {
+      font-family: 'Press Start 2P', monospace;
+      text-shadow: 3px 3px 0px #000000;
+      line-height: 1.4;
+    }
+
+    .mc-sub {
+      font-family: 'Silkscreen', monospace;
+      font-weight: bold;
+      text-shadow: 2px 2px 0px #000000;
+    }
+
+    /* =========================================
+       2. TOP CYAN HEADER BAR
+       ========================================= */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background-color: #00d2dc;
+      color: #07191c;
+      border-bottom: 3px solid #007d85;
+      padding: 0 20px 0 68px;
+      display: flex;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .grass-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(to bottom, #54a832 35%, #79553a 35%);
+      border: 2px solid #1b1b1b;
+      border-radius: 4px;
+    }
+
+    .brand-name {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 15px;
+      color: #07191c;
+    }
+
+    .brand-tag {
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      font-weight: bold;
+      color: #0c3338;
+    }
+
+    .dark-btn {
+      background-color: #151819;
+      color: #ffffff;
+      border: 2px solid #092629;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .dark-btn:hover {
+      background-color: #272e30;
+    }
+
+    /* =========================================
+       3. LEFT VERTICAL SIDEBAR
+       ========================================= */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 56px;
+      background-color: #0e0e0e;
+      border-right: 1px solid #262626;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      z-index: 1100;
+      overflow-y: auto;
+    }
+
+    .logo-m {
+      width: 38px;
+      height: 38px;
+      background-color: #ff2a5f;
+      color: #ffffff;
+      border-radius: 8px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .side-btn {
+      width: 48px;
+      padding: 6px 2px;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      color: #b5b5b5;
+      font-size: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .side-btn:hover,
+    .side-btn.active {
+      background-color: #242424;
+      color: #00d2dc;
+    }
+
+    .side-btn.active {
+      border-left: 3px solid #00d2dc;
+    }
+
+    /* =========================================
+       4. 5-PANEL PROGRESSION BANNER
+       ========================================= */
+    .main-area {
+      margin-left: 56px;
+      margin-top: 54px;
+    }
+
+    .banner {
+      position: relative;
+      min-height: 185px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 3px solid #333333;
+    }
+
+    .panel-0 { background: linear-gradient(#5d4a36, #3d3124); }
+    .panel-1 { background: linear-gradient(#8c6d46, #5c4529); }
+    .panel-2 { background: linear-gradient(#4b2b5e, #2b1738); }
+    .panel-3 { background: linear-gradient(#91764b, #59472a); }
+    .panel-4 { background: linear-gradient(#1d5c75, #06090f); }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+      padding: 20px 28px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .banner-header {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .emblem-box {
+      width: 64px;
+      height: 64px;
+      background-color: #2e7d32;
+      border: 3px solid #ffffff;
+      border-radius: 8px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 16px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 2px 2px 0 #000000;
+    }
+
+    .badge-complete {
+      background-color: #7c1d6f;
+      color: #ffffff;
+      border: 1px solid #d15bc2;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+    }
+
+    .counter-box {
+      background-color: rgba(15, 15, 15, 0.8);
+      border: 1px solid #4a4a4a;
+      border-radius: 8px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Top 10-Page Tabs */
+    .tab-bar {
+      max-width: 1200px;
+      width: 100%;
+      margin: 12px auto 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background-color: rgba(20, 20, 20, 0.88);
+      color: #efefef;
+      border: 1px solid #555555;
+      border-radius: 5px;
+      padding: 6px 11px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      background-color: #00d2dc;
+      color: #07191c;
+      border-color: #ffffff;
+    }
+
+    /* =========================================
+       5. WIKI CONTENT SHEET & BOXES
+       ========================================= */
+    .container {
+      max-width: 1200px;
+      margin: -12px auto 40px auto;
+      padding: 0 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .wiki-sheet {
+      background-color: #222222;
+      border: 1px solid #3a3a3a;
+      border-radius: 8px;
+      padding: 26px;
+    }
+
+    .page-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #3a3a3a;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .welcome-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #3a3a3a;
+    }
+
+    .welcome-icon {
+      width: 80px;
+      height: 80px;
+      background-color: #1b4f72;
+      border: 2px solid #555555;
+      border-radius: 6px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: #ffd700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .box {
+      background-color: #2a2a2a;
+      border: 1px solid #3a3a3a;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .box-header {
+      background-color: #1c1c1c;
+      border-bottom: 1px solid #3a3a3a;
+      padding: 10px 16px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 15px;
+      font-weight: bold;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .box-body {
+      padding: 16px 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-family: 'Silkscreen', monospace;
+      font-size: 18px;
+      color: #00d2dc;
+      border-bottom: 2px solid #3c3c3c;
+      padding-bottom: 6px;
+      margin: 24px 0 12px 0;
+    }
+
+    h4 {
+      font-family: 'Silkscreen', monospace;
+      font-size: 14px;
+      color: #ffaa00;
+      margin: 14px 0 8px 0;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      background-color: #121212;
+      color: #55ff55;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #333333;
+    }
+
+    /* Callout Boxes */
+    .tip-box {
+      background-color: rgba(0, 210, 220, 0.08);
+      border-left: 4px solid #00d2dc;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .warn-box {
+      background-color: rgba(255, 170, 0, 0.1);
+      border-left: 4px solid #ffaa00;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    /* =========================================
+       6. IMAGE AREA SLOTS (Put <img> inside .img-frame)
+       ========================================= */
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 16px 0 20px 0;
+    }
+
+    .img-slot {
+      background-color: #181818;
+      border: 2px dashed #4c4c4c;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .img-slot:hover {
+      border-color: #00d2dc;
+    }
+
+    .img-frame {
+      width: 100%;
+      height: 145px;
+      background-color: #111315;
+      border: 1px solid #333333;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      color: #00d2dc;
+      font-family: 'Silkscreen', monospace;
+      font-size: 12px;
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-tag {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background-color: rgba(0, 0, 0, 0.8);
+      color: #00d2dc;
+      font-size: 9px;
+      padding: 2px 6px;
+      border: 1px solid #333333;
+      z-index: 2;
+    }
+
+    .img-title {
+      font-family: 'Silkscreen', monospace;
+      font-size: 12px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .img-desc {
+      font-size: 12px;
+      color: #a8a8a8;
+    }
+
+    /* =========================================
+       7. TABLES & BOTTOM NAVIGATION
+       ========================================= */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #1c1c1c;
+      margin: 14px 0 20px 0;
+      font-size: 13.5px;
+    }
+
+    th {
+      background-color: #121416;
+      color: #00d2dc;
+      font-family: 'Silkscreen', monospace;
+      text-align: left;
+      padding: 10px;
+      border: 1px solid #3a3a3a;
+    }
+
+    td {
+      padding: 9px 10px;
+      border: 1px solid #333333;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #232323;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid #3a3a3a;
+    }
+
+    /* Page Hide/Show */
+    .wiki-page {
+      display: none;
+    }
+
+    .wiki-page.active {
+      display: block;
+    }
+
+    @media (max-width: 850px) {
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       LEFT VERTICAL SIDEBAR
+       ========================================= -->
+  <div class="sidebar">
+    <div class="logo-m" onclick="openPage('page-home')">M</div>
+    <button class="side-btn active" data-page="page-home" onclick="openPage('page-home')">🏠<br>Home</button>
+    <button class="side-btn" data-page="page-age0" onclick="openPage('page-age0')">🪨<br>Age 0</button>
+    <button class="side-btn" data-page="page-age1" onclick="openPage('page-age1')">🥉<br>Age 1</button>
+    <button class="side-btn" data-page="page-age2" onclick="openPage('page-age2')">⚔️<br>Age 2</button>
+    <button class="side-btn" data-page="page-age3" onclick="openPage('page-age3')">⚙️<br>Age 3</button>
+    <button class="side-btn" data-page="page-age4" onclick="openPage('page-age4')">🛢️<br>Age 4</button>
+    <button class="side-btn" data-page="page-age5" onclick="openPage('page-age5')">🚀<br>Age 5</button>
+    <button class="side-btn" data-page="page-worldgen" onclick="openPage('page-worldgen')">🌍<br>World</button>
+    <button class="side-btn" data-page="page-mobs" onclick="openPage('page-mobs')">👹<br>Mobs</button>
+    <button class="side-btn" data-page="page-guides" onclick="openPage('page-guides')">📜<br>Guides</button>
+  </div>
+
+  <!-- =========================================
+       TOP CYAN HEADER BAR
+       ========================================= -->
+  <div class="top-bar">
+    <div class="brand" onclick="openPage('page-home')">
+      <div class="grass-icon"></div>
+      <div>
+        <div class="brand-name">MINECRAFT</div>
+        <div class="brand-tag">SevTech: Ages Encyclopedia</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MAIN WRAPPER & 5-PANEL BANNER
+       ========================================= -->
+  <div class="main-area">
+
+    <div class="banner">
+      <div class="panel-0"></div>
+      <div class="panel-1"></div>
+      <div class="panel-2"></div>
+      <div class="panel-3"></div>
+      <div class="panel-4"></div>
+
+      <div class="banner-overlay">
+        <div class="banner-header">
+          <div class="banner-left">
+            <div class="emblem-box">MC</div>
+            <div>
+              <h1 class="mc-title" style="font-size: 26px; color: #ffffff; margin-bottom: 6px;">MINECRAFT</h1>
+              <span class="mc-sub" style="color: #ffd54f; font-size: 14px;">SevTech: Ages — Complete 10-Page Modpack Guide</span>
+              <span class="badge-complete">✔ COMPLETE EDITION</span>
+            </div>
+          </div>
+
+          <div class="counter-box">
+            <span class="mc-title" style="font-size: 18px; color: #ffffff;">10</span>
+            <span class="mc-sub" style="font-size: 10px; color: #bbbbbb;">FULL<br>PAGES</span>
+          </div>
+        </div>
+
+        <!-- 10-Page Top Navigation Tabs -->
+        <div class="tab-bar">
+          <button class="tab-btn active" data-page="page-home" onclick="openPage('page-home')">1. Home</button>
+          <button class="tab-btn" data-page="page-age0" onclick="openPage('page-age0')">2. Age 0: Stone</button>
+          <button class="tab-btn" data-page="page-age1" onclick="openPage('page-age1')">3. Age 1: Bronze</button>
+          <button class="tab-btn" data-page="page-age2" onclick="openPage('page-age2')">4. Age 2: Medieval</button>
+          <button class="tab-btn" data-page="page-age3" onclick="openPage('page-age3')">5. Age 3: Industrial</button>
+          <button class="tab-btn" data-page="page-age4" onclick="openPage('page-age4')">6. Age 4: Modern</button>
+          <button class="tab-btn" data-page="page-age5" onclick="openPage('page-age5')">7. Age 5: Space</button>
+          <button class="tab-btn" data-page="page-worldgen" onclick="openPage('page-worldgen')">8. World &amp; Ores</button>
+          <button class="tab-btn" data-page="page-mobs" onclick="openPage('page-mobs')">9. Mobs &amp; Bosses</button>
+          <button class="tab-btn" data-page="page-guides" onclick="openPage('page-guides')">10. Guides &amp; Tips</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================
+         MAIN WIKI ARTICLE CONTAINER
+         ========================================= -->
+    <div class="container">
+      <div class="wiki-sheet">
+
+        <!-- ==================== PAGE 1: HOME ==================== -->
+        <div id="page-home" class="wiki-page active">
+          <div class="page-top">
+            <h2 class="mc-title" style="font-size: 19px;">Home — MINECRAFT: SevTech Ages</h2>
+            <button class="dark-btn" onclick="openPage('page-age0')">Start Age 0 ➔</button>
+          </div>
+
+          <div class="welcome-row">
+            <div class="welcome-icon">MC<br>0–5</div>
+            <div>
+              <div class="mc-sub" style="font-size: 19px; color: #ffffff; margin-bottom: 4px;">Welcome to the MINECRAFT SevTech: Ages Encyclopedia</div>
+              <p style="margin-bottom: 0; color: #cccccc;">The complete 10-page player encyclopedia covering every Age, multiblock, ritual, ore vein, mob stage, dimension, and command.</p>
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="box-header">About MINECRAFT — SevTech: Ages</div>
+            <div class="box-body">
+              <p><strong>SevTech: Ages</strong> (created by Darkosto and the SevTech team for Minecraft 1.12.2) is a massive progression modpack containing over <strong>250+ tightly integrated mods</strong>. Unlike normal Minecraft, items, blocks, ores, dimensions, UI elements, and even hostile monsters are locked behind <strong>six distinct technological Ages (Age 0 through Age 5)</strong>.</p>
+              <p style="margin-bottom: 0;">Everything you need is guided through the built-in <strong>Advancement Tree (Default Key: <code>L</code>)</strong>. Until you reach the required Age, unresearched ores look like ordinary stone, unlearned items appear as unfamiliar blocks in JEI, and advanced monsters will not spawn in your world.</p>
+            </div>
+          </div>
+
+          <!-- 3-Column Directory Grid -->
+          <div class="grid-3">
+            <div class="box" style="margin-bottom: 0;">
+              <div class="box-header">Encyclopedia Overview</div>
+              <div class="box-body">
+                <p>This encyclopedia is organized into <strong>10 comprehensive pages</strong> covering 100% of SevTech: Ages progression:</p>
+                <ul>
+                  <li><strong>Minecraft Version:</strong> 1.12.2 (Forge)</li>
+                  <li><strong>Total Ages:</strong> 6 Stages (Age 0 to Age 5)</li>
+                  <li><strong>Core Mechanics:</strong> GameStages, OreStages, MobStages, Better With Mods, Geolosys, Astral Sorcery, Immersive Engineering, Galacticraft</li>
+                  <li><strong>Multiplayer Co-op:</strong> Built-in <em>Together Forever</em> mod syncs Age progress with teammates!</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="box" style="margin-bottom: 0;">
+              <div class="box-header">Content (All 10 Pages)</div>
+              <div class="box-body">
+                <h4 style="margin-top: 0;">Technological Ages</h4>
+                <ul>
+                  <li><a onclick="openPage('page-age0')">Page 2: Age 0 — Tutorial &amp; Stone Age</a></li>
+                  <li><a onclick="openPage('page-age1')">Page 3: Age 1 — Bronze Age</a></li>
+                  <li><a onclick="openPage('page-age2')">Page 4: Age 2 — Medieval Age</a></li>
+                  <li><a onclick="openPage('page-age3')">Page 5: Age 3 — Industrial Age</a></li>
+                  <li><a onclick="openPage('page-age4')">Page 6: Age 4 — Modern Age</a></li>
+                  <li><a onclick="openPage('page-age5')">Page 7: Age 5 — Futuristic &amp; Space Age</a></li>
+                </ul>
+                <h4>World &amp; Mechanics</h4>
+                <ul style="margin-bottom: 0;">
+                  <li><a onclick="openPage('page-worldgen')">Page 8: World Generation &amp; Ore Staging</a></li>
+                  <li><a onclick="openPage('page-mobs')">Page 9: Mob Appearances &amp; Bosses</a></li>
+                  <li><a onclick="openPage('page-guides')">Page 10: Guides, Commands &amp; Pro Tips</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="box" style="margin-bottom: 0;">
+              <div class="box-header">Guides &amp; Requirements</div>
+              <div class="box-body">
+                <ul>
+                  <li><a onclick="openPage('page-guides')">How to Play Beginner Survival Guide</a></li>
+                  <li><a onclick="openPage('page-guides')">Admin &amp; Stage Recovery Commands</a></li>
+                  <li><a onclick="openPage('page-worldgen')">Finding Copper, Tin, Iron &amp; Coal Veins</a></li>
+                  <li><a onclick="openPage('page-mobs')">When Creepers &amp; Endermen Unlock</a></li>
+                </ul>
+                <h4>System Requirements</h4>
+                <ul style="margin-bottom: 0;">
+                  <li><strong>Minimum RAM:</strong> 6 GB Allocated</li>
+                  <li><strong>Recommended RAM:</strong> 8 GB Allocated</li>
+                  <li><strong>Java Version:</strong> Java 8 (64-Bit)</li>
+                  <li><strong>World Type:</strong> Quark Realistic (Default)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <h3>Visual Progression Overview (Ages 0 to 5)</h3>
+          <div class="img-grid">
+            <!-- IMAGE 1 -->
+            <div class="img-slot" onclick="openPage('page-age0')" style="cursor:pointer;">
+              <div class="img-frame">
+                <span class="img-tag">IMAGE AREA 1.1</span>
+                <img src="https://i.ytimg.com/vi/i9xPnkVlWl0/maxresdefault.jpg" alt="Age 0: Stone & Primal Tech">
+              </div>
+              <div class="img-title">Age 0: Stone &amp; Primal Tech</div>
+              <div class="img-desc">Flint flaking, Workstumps, Kilns, Totemic rituals &amp; Shoggoth lairs.</div>
+            </div>
+
+            <!-- IMAGE 2 -->
+            <div class="img-slot" onclick="openPage('page-age1')" style="cursor:pointer;">
+              <div class="img-frame">
+                <span class="img-tag">IMAGE AREA 1.2</span>
+                <img src="https://i.ytimg.com/vi/147S2kxcwPM/hqdefault.jpg" alt="Age 1: Bronze & Mechanical Power">
+              </div>
+              <div class="img-title">Age 1: Bronze &amp; Mechanical Power</div>
+              <div class="img-desc">Copper/Tin Smeltery alloying, Windmills, Waterwheels &amp; Astral Sorcery.</div>
+            </div>
+
+            <!-- IMAGE 3 -->
+            <div class="img-slot" onclick="openPage('page-age2')" style="cursor:pointer;">
+              <div class="img-frame">
+                <span class="img-tag">IMAGE AREA 1.3</span>
+                <img src="https://www.teamthreequarters.com/_media/archive/94/94c0dc435999-image-asset.webp" alt="Age 2: Medieval & Dimensions">
+              </div>
+              <div class="img-title">Age 2: Medieval &amp; Dimensions</div>
+              <div class="img-desc">Betweenlands, Twilight Forest, Blood Magic &amp; Celestial Attunement.</div>
+            </div>
+
+            <!-- IMAGE 4 -->
+            <div class="img-slot" onclick="openPage('page-age3')" style="cursor:pointer;">
+              <div class="img-frame">
+                <span class="img-tag">IMAGE AREA 1.4</span>
+                <img src="https://www.teamthreequarters.com/_media/archive/e2/e29bec1d8a66-2019-10-19-19-41-55.webp" alt="Age 3–5: Industry, Oil & Space">
+              </div>
+              <div class="img-title">Age 3–5: Industry, Oil &amp; Space</div>
+              <div class="img-desc">Immersive Engineering, Plastic, Mekanism 5x, Rockets &amp; Creative Endgame.</div>
+            </div>
+          </div>
+
+          <div class="bottom-nav">
+            <span style="color:#888888; font-size:13px;">Page 1 of 10 — Home Portal</span>
+            <button class="dark-btn" onclick="openPage('page-age0')">Next: Page 2 (Age 0: Stone Age) ➔</button>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE 2: AGE 0 ==================== -->
+        <div id="page-age0" class="wiki-page">
+          <div class="page-top">
+            <h2 class="mc-title" style="font-size: 19px;">Page 2: Age 0 — Tutorial &amp; Stone Age</h2>
+            <div>
+              <button class="dark-btn" onclick="openPage('page-home')">⬅ Home</button>
+              <button class="dark-btn" onclick="openPage('page-age1')">Next: Age 1 ➔</button>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <strong>Core Rule of Age 0:</strong> Vanilla wooden tools and standard Crafting Tables are <strong>disabled</strong>! You cannot punch trees with bare hands to get logs. Everything begins with ground foraging, flint knapping, plant fiber, and primitive fire-craft.
+          </div>
+
+          <div class="img-grid">
+            <!-- IMAGE 5 -->
+            <div class="img-slot">
+              <div class="img-frame">
+                <span class="img-tag">IMAGE AREA 2.1</span>
+                <img src="https://i.ytimg.com/vi/oExjM2tyIEA/mqdefault.jpg" alt="Flint Flaking & Surface Rocks">
+              </div>
+              <div class="img-title">Flint Flaking &amp; Surface Rocks</div>
+              <div class="img-desc">Right-click Flint onto exposed Stone blocks to chip Flint Flakes.</div>
+            </div>
+
+            <!-- IMAGE 6 -->
+            <div class="img-slot">
+              <div class="img-frame">
+                <span class="img-tag">IMAGE AREA 2.2</span>
+                <img src="https://i.ytimg.com/vi/v_v5EQpZp4I/sddefault.jpg" alt="Workstump & Crafting Rock">
+              </div>
+              <div class="img-title">Workstump &amp; Crafting Rock</div>
+              <div class="img-desc">Place items on the Workstump grid and hit repeatedly with a Crafting Rock.</div>
+            </div>
+
+            <!-- IMAGE 7 -->
+            <div class="img-slot">
+              <div class="img-frame">
+                <span class="img-tag">IMAGE AREA 2.3</span>
+                <img src="https://i.ytimg.com/vi/P5Ig0iJVVCI/maxresdefault.jpg" alt="Totem Pole & Ritual Instruments">
+              </div>
+              <div class="img-title">Totem Pole &amp; Ritual Instruments</div>
+              <div class="img-desc">Carve Totem poles with a Totem Whittling Knife and play Flute/Drum/Rattle.</div>
+            </div>
+
+            <!-- IMAGE 8 -->
+            <div class="img-slot">
+              <div class="img-frame">
+                <span class="img-tag">IMAGE AREA 2.4</span>
+                <img src="https://static.wikia.nocookie.net/abyssalcraft/images/a/ad/Monoliths.png/revision/latest?cb=20160217165339" alt="AbyssalCraft Shoggoth Lair">
+              </div>
+              <div class="img-title">AbyssalCraft Shoggoth Lair</div>
+              <div class="img-desc">Lesser Shoggoths spit acid and build Monoliths to charge Necronomicons.</div>
+            </div>
+          </div>
+
+          <h3>1. First 15 Minutes: Gathering &amp; Primitive Tools</h3>
+          <ol>
+            <li><strong>Collect Sticks &amp; Loose Rocks:</strong> Right-click loose sticks and surface stones lying on the ground. Break tall grass to gather <strong>Plant Fiber</strong>, then craft 3 Plant Fibers into <strong>Plant Twine</strong>.</li>
+            <li><strong>Flake Flint:</strong> Hold Flint in your main hand and right-click on top of an exposed Stone block (like Andesite, Diorite, Granite, or Stone) to shatter it into <strong>Flaked Flint</strong>.</li>
+            <li><strong>Craft Flint Hatchet &amp; Knife:</strong> Combine Stick + Plant Twine + Flaked Flint in your 2x2 inventory grid to craft a <strong>Flint Hatchet</strong> (lets you chop trees!) and a <strong>Flint Knife</strong> (lets you harvest extra plant fiber and skin animals).</li>
+            <li><strong>Make a Workstump:</strong> Chop an Oak, Birch, or Spruce log, craft a <strong>Crafting Rock</strong>, and craft a <strong>Workstump</strong>. Place ingredients on the 3x3 top of the Workstump and left-click repeatedly with your Crafting Rock to hammer items together.</li>
+          </ol>
+
+          <h3>2. Primal Tech, Fire &amp; Clay Processing</h3>
+          <ul>
+            <li><strong>Fire Sticks &amp; Low Grade Charcoal:</strong> Craft two <strong>Fire Sticks</strong> and hold right-click on a log pile or kindling to ignite fire. Cover burning logs with dirt or use a <strong>Clay Kiln</strong> to produce <strong>Low Grade Charcoal</strong> (crucial for torches and smelting).</li>
+            <li><strong>Clay Kiln &amp; Unfired Clay Items:</strong> Dig clay near rivers. Shape <strong>Unfired Clay Buckets</strong>, <strong>Clay Shears</strong>, <strong>Clay Barrels</strong>, and <strong>Kiln Bricks</strong>. Place unfired clay inside a Clay Kiln over a burning fire pit to harden them.</li>
+            <li><strong>Water Strainer:</strong> Build a <strong>Strainer Base</strong> and insert a <strong>Survivalist's Strainer</strong> in flowing water to automatically catch fish, clay, sticks, bones, and junk.</li>
+            <li><strong>Fluid Bladder &amp; Aqueducts:</strong> Craft a <strong>Fluid Bladder</strong> from leather/hide to carry single buckets of water or lava before iron buckets exist.</li>
+            <li><strong>Charcoal Pit:</strong> Dig a pit, fill it with Wood Logs, light the top with Fire Sticks, and immediately seal every exposed face with Dirt/Stone. Once the smoke stops, dig up pure Charcoal!</li>
+          </ul>
+
+          <h3>3. Leatherworking, Drying Racks &amp; Tannery</h3>
+          <ul>
+            <li>Kill cows, deer, or wolves to obtain <strong>Raw Hide</strong>.</li>
+            <li>Combine Raw Hide with Salt or scrape it with a Flint Knife on a crafting grid/workstump to make <strong>Salted / Scraped Hide</strong>.</li>
+            <li>Hang hides on a <strong>Drying Rack</strong> in the sun until they cure into usable <strong>Leather</strong>.</li>
+            <li>Craft <strong>Wild Dog Boots</strong> (from Wolf/Wild Dog pelts) for a massive movement speed boost across Age 0 terrain.</li>
+          </ul>
+
+          <h3>4. Horse Power Automation</h3>
+          <ul>
+            <li><strong>Horse Grindstone:</strong> Automatically grinds wheat into flour, bone into bonemeal, and rock into gravel/sand while a horse walks in a circle.</li>
+            <li><strong>Horse Chopping Block:</strong> Automatically chops wood logs into planks without wasting axe durability.</li>
+            <li><strong>Horse Press:</strong> Squeezes apples, seeds, and berries into juices and oils.</li>
+          </ul>
+
+          <h3>5. Totemic Mod &amp; Ceremonies</h3>
+          <ul>
+            <li><strong>Totem Whittling Knife:</strong> Right-click to select a Totem spirit (Buffalo, Eagle, Wolf, Ocelot, Squid, Blaze, Bat) and carve stacked Wood Logs into a <strong>Totem Pole</strong>.</li>
+            <li><strong>Instruments:</strong> Craft a <strong>Wind Chime</strong>, <strong>Flute</strong>, <strong>Drum</strong>, and <strong>Jingle Dress / Rattle</strong>. Playing instruments near a Totem Base generates Melody &amp; Ceremony energy.</li>
+            <li><strong>Buffalo Dance Ceremony:</strong> Perform the Buffalo Dance near two Cows to transform them into <strong>Buffaloes</strong>! Buffaloes drop <strong>Buffalo Hide</strong> (required for Totemic gear &amp; backpacks) and <strong>Buffalo Teeth</strong>.</li>
+            <li><strong>Zaphkiel Waltz &amp; Rite of Spring:</strong> Accelerates crop growth and spawns baby animals.</li>
+          </ul>
+
+          <h3>6. AbyssalCraft, Darklands &amp; Shoggoth Farming</h3>
+          <ul>
+            <li><strong>Craft the Necronomicon:</strong> Use Shadow Gems/Fragments from Shadow Creatures in the Darklands to craft your first <strong>Necronomicon</strong>.</li>
+            <li><strong>Find a Shoggoth Lair:</strong> Look for dark cobblestone/monolith structures on swamp or river shores. <strong>Lesser Shoggoths</strong> walk over blocks and spread <em>Shoggoth Biomass</em>.</li>
+            <li><strong>Statue &amp; Potential Energy (PE):</strong> When 4+ Lesser Shoggoths group together, they erect a towering obsidian pillar topped with an <strong>AbyssalCraft Statue</strong>. Mine the statue safely, place it on a <strong>Decorative Statue Pedestal</strong>, and set your Necronomicon on an <strong>Energy Pedestal</strong> nearby to absorb Potential Energy (PE).</li>
+            <li><strong>Advancing to Age 1:</strong> Perform the Necronomicon ritual to unlock the <strong>Tinkers' Construct Melter</strong> and <strong>Seared Bricks</strong>—completing Age 0 and entering Age 1!</li>
+          </ul>
+
+          <div class="bottom-nav">
+            <button class="dark-btn" onclick="openPage('page-home')">⬅ Page 1: Home</button>
+            <span style="color:#888888; font-size:13px;">Page 2 of 10 — Age 0</span>
+            <button class="dark-btn" onclick="openPage('page-age1')">Next: Page 3 (Age 1: Bronze Age) ➔</button>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE 3: AGE 1 ==================== -->
+        <div id="page-age1" class="wiki-page">
+          <div class="page-top">
+            <h2 class="mc-title" style="font-size: 19px;">Page 3: Age 1 — Bronze Age</h2>
+            <div>
+              <button class="dark-btn" onclick="openPage('page-age0')">⬅ Age 0</button>
+              <button class="dark-btn" onclick="openPage('page-age2')">Next: Age 2 ➔</button>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <strong>Age 1 Breakthroughs:</strong> Copper, Tin, Quartz, and Lapis Lazuli now reveal themselves in the world! You unlock Tinkers' Construct Smelteries, Better With Mods mechanical power, permanent Storage Crates, and early Astral Sorcery.
+          </div>
+
+          <div class="img-grid">
+            <!-- IMAGE 9 -->
+            <div class="img-slot">
+              <div class="img-frame">
+                <span class="img-tag">IMAGE AREA 3.1</span>
+                <img src="https://static.wikia.nocookie.net/hexxit/images/1/19/TConstruct-Smeltery-Orthographic.png/revision/latest?cb=20191118090632" alt="Tinkers' Smeltery & Alloying">
+              </div>
+              <div class="img-title">Tinkers' Smeltery &amp; Alloying</div>
+              <div class="img-desc">Melt 3 Copper + 1 Tin inside the Smeltery to alloy 4 Molten Bronze.</div>
+            </div>
+
+            <!-- IMAGE 10 -->
+            <div class="img-slot">
+              <div class="img-frame">
+                <span class="img-tag">IMAGE AREA 3.2</span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbPkZjzQRhXfAd0UGIk5woUmZC_kYb4PfJGrdKCykSerbtRNvKbhgqvvxz&s=10" alt="Better With Mods Windmill & Axle">
+              </div>
+              <div class="img-title">Better With Mods Windmill &amp; Axle</div>
+              <div class="img-desc">Transfer rotational torque via Wooden Axles and Gearboxes to Mill Stones.</div>
+            </div>
+
+            <!-- IMAGE 11 -->
+            <div class="img-slot">
+              <div class="img-frame">
+                <span class="img-tag">IMAGE AREA 3.3</span>
+                <img src="https://media.forgecdn.net/attachments/2142/392/01_crate_stacks-jpg.jpg" alt="Storage Crates & Wooden Carts">
+              </div>
+              <div class="img-title">Storage Crates &amp; Wooden Carts</div>
+              <div class="img-desc">Build Shulker-like crates that keep items when broken, plus horse-pulled Carts.</div>
+            </div>
+
+            <!-- PLACEHOLDER FOR IMAGE 12 -->
+            <div class="img-slot">
+              <div class="img-frame">
+                <span class="img-tag">IMAGE AREA 3.4</span>
+                <span>✨ [Astral Altar Image]</span>
+              </div>
+              <div class="img-title">Luminous Crafting Table &amp; Altar</div>
+              <div class="img-desc">Harness nighttime Starlight on Marble structures for Astral Sorcery.</div>
+            </div>
+          </div>
+
+          <h3>1. Geolosys Ore Prospecting: Copper &amp; Tin</h3>
+          <ul>
+            <li><strong>Surface Samples:</strong> Walk across the surface looking for tiny rocks sitting on grass/dirt (<em>Malachite/Azurite</em> samples indicate Copper below; <em>Cassiterite/Teallite</em> samples indicate Tin below).</li>
+            <li><strong>Prospector's Pick:</strong> Craft an Age 1 Prospector's Pick and right-click underground rock faces to scan for nearby ore veins within a 10–15 block radius.</li>
+            <li><strong>Copper Depth:</strong> Typically found between Y=35 and Y=65.</li>
+            <li><strong>Tin Depth:</strong> Typically found between Y=45 and Y=70.</li>
+          </ul>
+
+          <h3>2. Tinkers' Construct Melter &amp; Full Smeltery</h3>
+          <ol>
+            <li><strong>Grout &amp; Seared Bricks:</strong> Combine Clay, Sand, and Gravel to make <strong>Grout</strong>, then bake it in a Kiln or Furnace into <strong>Seared Bricks</strong>.</li>
+            <li><strong>Seared Melter:</strong> Build a Heater (fueled by charcoal) underneath a <strong>Seared Melter</strong>, attach a <strong>Seared Faucet</strong> and <strong>Casting Table / Basin</strong>. Melt Copper or Gold to pour <strong>Ingot Casts</strong> and <strong>Tool Part Casts</strong>.</li>
+            <li><strong>Full Smeltery &amp; Bronze Alloy:</strong> Upgrade to a 3x3 interior <strong>Smeltery Controller</strong> + <strong>Seared Tank</strong> (filled with Lava from a Clay Bucket). Toss <strong>3 Copper + 1 Tin</strong> inside to automatically alloy <strong>4 Molten Bronze</strong>.</li>
+            <li><strong>Bronze Tools:</strong> Cast a Bronze Pickaxe Head, Binding, and Tough Tool Rod to finally mine higher-tier stones and Abyssal blocks!</li>
+          </ol>
+
+          <h3>3. Better With Mods (BWM) Mechanical Power</h3>
+          <ul>
+            <li><strong>Hand Crank &amp; Mill Stone:</strong> Attach a Hand Crank to a Mill Stone to grind Hemp Seeds, Flour, and Scoured Leather before automating with wind/water.</li>
+            <li><strong>Windmill &amp; Waterwheel:</strong> Craft a <strong>Windmill</strong> (place high up with 13x13 clearance; never run in a thunderstorm without disabling or the Gearbox breaks!) or a <strong>Waterwheel</strong> in flowing water.</li>
+            <li><strong>Axles &amp; Gearboxes:</strong> Connect power using <strong>Wooden Axles</strong> (max 3 blocks before needing a Gearbox) and <strong>Gearboxes</strong> (apply redstone to stop rotation).</li>
+            <li><strong>Turntable &amp; Saw:</strong> Use a mechanical <strong>Saw</strong> to efficiently cut logs into planks, siding, and mouldings, and a <strong>Turntable</strong> to spin clay blocks into <strong>Unfired Crucibles, Planters, and Urns</strong>.</li>
+            <li><strong>Stoked Cauldron &amp; Hibachi:</strong> Place Bellows powered by a Turntable blowing onto a lit <strong>Hibachi</strong> underneath a <strong>Cauldron</strong> to create Stoked Fire for Glue, Tallow, and Potash.</li>
+          </ul>
+
+          <h3>4. Storage Crates, Carts &amp; Transportation</h3>
+          <ul>
+            <li><strong>Storage Crates:</strong> Craft <strong>Storage Crates</strong>—huge chests that retain their entire inventory when broken with an axe, making base moves effortless.</li>
+            <li><strong>AstikorCarts:</strong> Craft wooden carts and press <code>R</code> while riding a horse or donkey to hitch the cart to your mount!</li>
+            <li><strong>Glider:</strong> Craft a Hang Glider to soar down mountains and cross oceans quickly.</li>
+          </ul>
+
+          <h3>5. Astral Sorcery Introduction</h3>
+          <ul>
+            <li><strong>Fosic Resonator:</strong> Hold a Fosic Resonator at night to see blue starlight fog rising from the ground—these mark <strong>Starlight Fields</strong> where your altar works fastest.</li>
+            <li><strong>Luminous Crafting Table &amp; Starlight Crafting Altar:</strong> Build the Marble multiblock temple structure around your Luminous Crafting Table to upgrade it into a <strong>Starlight Crafting Altar</strong>.</li>
+            <li><strong>Advancing to Age 2:</strong> Craft the <strong>Swamp Talisman</strong> using Astral Sorcery and Bronze components to open the portal to <strong>The Betweenlands</strong> and enter Age 2!</li>
+          </ul>
+
+          <div class="bottom-nav">
+            <button class="dark-btn" onclick="openPage('page-age0')">⬅ Page 2: Age 0</button>
+            <span style="color:#888888; font-size:13px;">Page 3 of 10 — Age 1</span>
+            <button class="dark-btn" onclick="openPage('page-age2')">Next: Page 4 (Age 2: Medieval Age) ➔</button>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE 4: AGE 2 ==================== -->
+        <div id="page-age2" class="wiki-page">
+          <div class="page-top">
+            <h2 class="mc-title" style="font-size: 19px;">Page 4: Age 2 — Medieval Age</h2>
+            <div>
+              <button class="dark-btn" onclick="openPage('page-age1')">⬅ Age 1</button>
+              <button class="dark-btn" onclick="openPage('page-age3')">Next: Age 3 ➔</button>
+            </div>
+          </div>
+
+          <div class="warn-box">
+            <strong>Age 2 Highlights:</strong> <strong>Iron and Gold</strong> finally unlock! You unlock full Enchanting, Anvils, Tinkers' Hammer &amp; Lumber Axe, Blood Magic, Deep Astral Sorcery, and must conquer two massive dimensions: <strong>The Betweenlands</strong> and <strong>The Twilight Forest</strong>.
+          </div>
+
+          <div class="img-grid">
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 4.1</span><span>🌿 [Betweenlands Portal]</span></div>
+              <div class="img-title">The Betweenlands Portal Tree</div>
+              <div class="img-desc">Use the Swamp Talisman on a Weedwood Sapling to summon the Portal Tree.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 4.2</span><span>🌲 [Twilight Portal]</span></div>
+              <div class="img-title">Twilight Forest Portal</div>
+              <div class="img-desc">2x2 water pool surrounded by flowers; drop a Gold/Astral catalyst in.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 4.3</span><span>🩸 [Blood Altar Image]</span></div>
+              <div class="img-title">Blood Magic Altar &amp; Runes</div>
+              <div class="img-desc">Sacrifice Life Essence (LP) with a Sacrificial Knife to craft Blank Slates.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 4.4</span><span>⭐ [Attunement Altar]</span></div>
+              <div class="img-title">Astral Attunement Altar</div>
+              <div class="img-desc">Attune yourself and Celestial Crystals to constellations like Aevitas &amp; Discidia.</div>
+            </div>
+          </div>
+
+          <h3>1. Dimension 1: The Betweenlands Survival Guide</h3>
+          <ul>
+            <li><strong>Preparation Before Entering:</strong> Normal Overworld food rots and normal torches go out—bring Weedwood logs/saplings, Sulfur Torches, Middle Gems (Aqua, Crimson, Green), and empty Glass Vials.</li>
+            <li><strong>Combatting Decay:</strong> Your player gains a <strong>Decay Bar</strong>. Eat <strong>Sap Spit</strong> or <strong>Decay Purifying items</strong> to restore your maximum health.</li>
+            <li><strong>Betweenlands Gear Progression:</strong> Craft <strong>Weedwood</strong> tools &rarr; <strong>Bone</strong> tools &rarr; <strong>Octine</strong> tools &rarr; <strong>Valonite</strong> tools. Coat armor/tools with <strong>Scabyst</strong> to prevent corrosion!</li>
+            <li><strong>Essential Resources:</strong> Mine <strong>Syrmorite</strong> (for buckets and hoppers), <strong>Octine Ingots</strong>, <strong>Sulfur</strong>, and <strong>Life Crystals</strong> inside Sludgeon dungeons and Cragrock Towers.</li>
+          </ul>
+
+          <h3>2. Dimension 2: The Twilight Forest Boss Ladder</h3>
+          <ol>
+            <li><strong>Naga (Naga Courtyard):</strong> Defeat the giant stone serpent to obtain <strong>Naga Scales</strong> (unlocks Lich Tower).</li>
+            <li><strong>Twilight Lich (Lich Tower):</strong> Deflect his ender-pearl projectiles back to break his 5 shields, then defeat him for Scepters (unlocks Swamp &amp; Dark Forest).</li>
+            <li><strong>Minoshroom (Labyrinth):</strong> Navigate the underground maze and defeat the Minoshroom; eat <strong>Meef Stroganoff</strong> to unlock the Hydra Lair!</li>
+            <li><strong>Hydra (Fire Swamp):</strong> Shoot its explosive mortar bombs back into its open mouths to obtain <strong>Fiery Blood / Tears</strong> (crafts <strong>Fiery Ingots</strong>).</li>
+            <li><strong>Knight Phantoms &amp; Ur-Ghast (Dark Forest):</strong> Clear the Goblin Knight Stronghold, then ascend the Carminite Tower to defeat the <strong>Ur-Ghast</strong> using Ghast Traps.</li>
+            <li><strong>Alpha Yeti &amp; Snow Queen (Snowy Forest &amp; Aurora Palace):</strong> Slay the Alpha Yeti for Yeti Fur, then climb the Aurora Palace to defeat the <strong>Snow Queen</strong>.</li>
+          </ol>
+
+          <h3>3. Full Astral Sorcery &amp; Attunement</h3>
+          <ul>
+            <li><strong>Rock Crystals &amp; Celestial Crystals:</strong> Soak Rock Crystals in Liquid Starlight to grow their Size, Purity, and Cutting to 100%, or merge with Stardust to form <strong>Celestial Crystals</strong>.</li>
+            <li><strong>Looking Glass &amp; Telescope:</strong> Trace star constellations in the night sky (<strong>Discidia</strong> for damage, <strong>Aevitas</strong> for regeneration/crops, <strong>Vicio</strong> for speed/flight, <strong>Armara</strong> for defense).</li>
+            <li><strong>Attunement Altar:</strong> Build the large Sooty Marble Attunement Altar, place Spectral Relays matching your chosen constellation, and step into the center to gain a permanent <strong>Perk Tree</strong>!</li>
+          </ul>
+
+          <h3>4. Blood Magic Progression &amp; Iron/Gold</h3>
+          <ul>
+            <li><strong>Blood Altar (Tiers 1 to 4):</strong> Use a <strong>Sacrificial Knife</strong> to convert hearts into <strong>Life Essence (LP)</strong> and infuse Stone into <strong>Blank &rarr; Reinforced &rarr; Imbued &rarr; Demonic Slates</strong>.</li>
+            <li><strong>Iron, Gold &amp; Tinkers' Tool Forge:</strong> With <strong>Iron</strong> and <strong>Gold</strong> unlocked in Geolosys veins, build a <strong>Tinkers' Tool Forge</strong> for 3x3 <strong>Hammers</strong>, <strong>Excavators</strong>, and <strong>Lumber Axes</strong>, then advance to <strong>Age 3: Industrial Age</strong>!</li>
+          </ul>
+
+          <div class="bottom-nav">
+            <button class="dark-btn" onclick="openPage('page-age1')">⬅ Page 3: Age 1</button>
+            <span style="color:#888888; font-size:13px;">Page 4 of 10 — Age 2</span>
+            <button class="dark-btn" onclick="openPage('page-age3')">Next: Page 5 (Age 3: Industrial Age) ➔</button>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE 5: AGE 3 ==================== -->
+        <div id="page-age3" class="wiki-page">
+          <div class="page-top">
+            <h2 class="mc-title" style="font-size: 19px;">Page 5: Age 3 — Industrial Age</h2>
+            <div>
+              <button class="dark-btn" onclick="openPage('page-age2')">⬅ Age 2</button>
+              <button class="dark-btn" onclick="openPage('page-age4')">Next: Age 4 ➔</button>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <strong>Age 3 Revolution:</strong> Welcome to heavy machinery, electricity (IF/RF), steel production, and massive multiblock factories! <strong>Redstone, Coal Ore, Bauxite (Aluminum), Lead, Nickel, Silver, and Uranium</strong> unlock in this Age.
+          </div>
+
+          <div class="img-grid">
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 5.1</span><span>🏭 [Coke Oven &amp; Blast Furnace]</span></div>
+              <div class="img-title">Coke Oven &amp; Blast Furnace</div>
+              <div class="img-desc">Produce Coal Coke + Creosote Oil, then smelt Iron into Steel Ingots.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 5.2</span><span>🔩 [Metal Press &amp; Crusher]</span></div>
+              <div class="img-title">IE Metal Press &amp; Crusher</div>
+              <div class="img-desc">Stamp plates/wires without hammer durability and double your ores.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 5.3</span><span>⛏️ [Excavator Multiblock]</span></div>
+              <div class="img-title">Core Sample Drill &amp; Excavator</div>
+              <div class="img-desc">Extract thousands of ores from invisible chunk Mineral Deposits.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 5.4</span><span>🗄️ [Storage Drawers]</span></div>
+              <div class="img-title">Storage Drawers &amp; Controller</div>
+              <div class="img-desc">Centralized bulk item storage with Emerald/Diamond capacity upgrades.</div>
+            </div>
+          </div>
+
+          <h3>1. Immersive Engineering Multiblock Progression</h3>
+          <ol>
+            <li><strong>Coke Oven (3x3x3 Coke Bricks):</strong> Converts Coal into <strong>Coal Coke</strong> (burns twice as long) and produces <strong>Creosote Oil</strong> (used to craft Treated Wood Planks).</li>
+            <li><strong>Crude &amp; Improved Blast Furnace:</strong> Combines Iron Ingots + Coal Coke into <strong>Steel Ingots</strong>. Add a Hopper and powered <strong>Blast Furnace Preheaters</strong> for fast automation.</li>
+            <li><strong>Kinetic Dynamo + Waterwheels (3-Wheel Setup):</strong> Place up to 3 Waterwheels on a single Kinetic Dynamo with flowing water for continuous ~88 RF/t early power.</li>
+            <li><strong>Thermoelectric Generator:</strong> Place Packed Ice / Water on one side and Uranium Block / Lava on the opposite side for zero-maintenance passive RF.</li>
+            <li><strong>Metal Press (3x1x3) &amp; Crusher (3x5x3):</strong> Stamp ingots into plates/wires 1:1 and grind ores into 2x Grit/Dust.</li>
+            <li><strong>Arc Furnace (5x5x5):</strong> Uses 3 Graphite Electrodes and high power to smelt ores and recycle armor/tools at blazing speed.</li>
+          </ol>
+
+          <h3>2. Core Sample Drill, Excavator &amp; Storage Drawers</h3>
+          <ul>
+            <li><strong>Core Sample Drill &amp; Excavator:</strong> Scan chunks for invisible mineral deposits (Bauxite, Galena, Magnetite), then build the massive rotating <strong>Excavator</strong> multiblock to dig thousands of ores automatically.</li>
+            <li><strong>Storage Drawers + Drawer Controller:</strong> Connect walls of Storage Drawers to a single <strong>Drawer Controller</strong>. Double-right-click the Controller to deposit all matching items from your inventory instantly!</li>
+            <li><strong>Advancing to Age 4:</strong> Master Industrial Steel, Aluminum, and Redstone circuitry to unlock <strong>PneumaticCraft: Repressurized</strong> and enter Age 4!</li>
+          </ul>
+
+          <div class="bottom-nav">
+            <button class="dark-btn" onclick="openPage('page-age2')">⬅ Page 4: Age 2</button>
+            <span style="color:#888888; font-size:13px;">Page 5 of 10 — Age 3</span>
+            <button class="dark-btn" onclick="openPage('page-age4')">Next: Page 6 (Age 4: Modern Age) ➔</button>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE 6: AGE 4 ==================== -->
+        <div id="page-age4" class="wiki-page">
+          <div class="page-top">
+            <h2 class="mc-title" style="font-size: 19px;">Page 6: Age 4 — Modern Age</h2>
+            <div>
+              <button class="dark-btn" onclick="openPage('page-age3')">⬅ Age 3</button>
+              <button class="dark-btn" onclick="openPage('page-age5')">Next: Age 5 ➔</button>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <strong>Age 4 Highlights:</strong> Oil drilling, Plastic refinement, Compressed Air pressure systems, PCB Etching, Industrial Foregoing automation, Void Ore Miners, and the introduction of <strong>Mekanism (Osmium unlocked)</strong>!
+          </div>
+
+          <div class="img-grid">
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 6.1</span><span>💨 [Pressure Chamber]</span></div>
+              <div class="img-title">PneumaticCraft Pressure Chamber</div>
+              <div class="img-desc">Compress Coal/Iron into Compressed Iron &amp; craft Transistors/Capacitors.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 6.2</span><span>🛢️ [Pumpjack &amp; Refinery]</span></div>
+              <div class="img-title">Pumpjack &amp; Distillation Tower</div>
+              <div class="img-desc">Pump Crude Oil and fractionate it into Diesel, Gasoline, and Lubricant.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 6.3</span><span>📟 [UV Light Box &amp; PCB]</span></div>
+              <div class="img-title">UV Light Box &amp; Etching Tank</div>
+              <div class="img-desc">Expose Empty PCBs with UV light and etch them in Etching Acid.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 6.4</span><span>🔦 [Void Ore Miner]</span></div>
+              <div class="img-title">Environmental Tech Void Miner</div>
+              <div class="img-desc">Fire a laser beam into bedrock to generate infinite ores from the void.</div>
+            </div>
+          </div>
+
+          <h3>1. Oil Extraction &amp; Refining (Immersive Petroleum)</h3>
+          <ol>
+            <li><strong>Find Oil Reservoirs:</strong> Use the <strong>Core Sample Drill</strong> to locate a chunk containing a <strong>Crude Oil</strong> reservoir.</li>
+            <li><strong>Pumpjack:</strong> Build the <strong>Pumpjack</strong> multiblock over the oil reservoir to extract Crude Oil.</li>
+            <li><strong>Distillation Tower:</strong> Pipe Crude Oil into a <strong>Distillation Tower</strong> multiblock to separate it into <strong>Diesel</strong>, <strong>Gasoline</strong>, <strong>Lubricant</strong>, and <strong>Bitumen</strong>.</li>
+          </ol>
+
+          <h3>2. PneumaticCraft: Repressurized &amp; Plastic Production</h3>
+          <ul>
+            <li><strong>Air Compressors &amp; Pressure Chamber:</strong> Build a 3x3x3 <strong>Pressure Chamber</strong> (always attach Security Upgrades so pipes don't explode!) and compress Iron into <strong>Compressed Iron Ingots</strong>.</li>
+            <li><strong>Plastic Sheets:</strong> Refine Oil/Diesel into <strong>LPG &rarr; Liquid Plastic</strong>, then cool it in a Plastic Mixer into <strong>Plastic Sheets</strong>.</li>
+            <li><strong>Printed Circuit Boards (PCBs):</strong> Expose an <strong>Empty PCB</strong> in a <strong>UV Light Box</strong> to 100% &rarr; etch in an <strong>Etching Tank</strong> &rarr; solder Transistors and Capacitors into a <strong>Finished PCB</strong>!</li>
+          </ul>
+
+          <h3>3. Industrial Foregoing, Mekanism &amp; Void Ore Miners</h3>
+          <ul>
+            <li><strong>Industrial Foregoing:</strong> Build Mob Slaughter Factories (for <strong>Pink Slime</strong>), Plant Sowers/Gatherers, and Mob Duplicators.</li>
+            <li><strong>Mekanism &amp; Osmium:</strong> Mine newly unlocked <strong>Osmium</strong> veins to build Metallurgic Infusers, Enriched Alloys, Wind Generators, and Jetpacks.</li>
+            <li><strong>Void Ore Miner (Environmental Tech):</strong> Build the multiblock laser miner over open bedrock to generate steady ores. Advance to <strong>Age 5</strong> by building the <strong>NASA Workbench</strong>!</li>
+          </ul>
+
+          <div class="bottom-nav">
+            <button class="dark-btn" onclick="openPage('page-age3')">⬅ Page 5: Age 3</button>
+            <span style="color:#888888; font-size:13px;">Page 6 of 10 — Age 4</span>
+            <button class="dark-btn" onclick="openPage('page-age5')">Next: Page 7 (Age 5: Space &amp; Endgame) ➔</button>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE 7: AGE 5 ==================== -->
+        <div id="page-age5" class="wiki-page">
+          <div class="page-top">
+            <h2 class="mc-title" style="font-size: 19px;">Page 7: Age 5 — Futuristic &amp; Creative Age</h2>
+            <div>
+              <button class="dark-btn" onclick="openPage('page-age4')">⬅ Age 4</button>
+              <button class="dark-btn" onclick="openPage('page-worldgen')">Next: World &amp; Ores ➔</button>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <strong>Age 5 Endgame:</strong> <strong>Diamonds</strong> finally unlock in Overworld veins! You unlock interplanetary rockets (Galacticraft &amp; Extra Planets), The End Dimension, Applied Energistics 2 (AE2), Mekanism 5x Ore Processing &amp; Fusion Reactors, Mystical Agriculture, and Creative Endgame items.
+          </div>
+
+          <div class="img-grid">
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 7.1</span><span>🚀 [Galacticraft Rocket]</span></div>
+              <div class="img-title">Galacticraft Tier 1–10 Rockets</div>
+              <div class="img-desc">Fuel your rocket with Rocket Fuel and launch to Moon, Mars &amp; beyond.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 7.2</span><span>💾 [AE2 ME Network]</span></div>
+              <div class="img-title">Applied Energistics 2 (AE2) ME System</div>
+              <div class="img-desc">Digital storage drives, ME Controllers, and automated Crafting CPUs.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 7.3</span><span>⚛️ [Fusion Reactor]</span></div>
+              <div class="img-title">Mekanism Fusion Reactor &amp; 5x</div>
+              <div class="img-desc">Inject D-T Fuel for millions of RF/t and quintuple your ore yields.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 7.4</span><span>👑 [Creative Endgame]</span></div>
+              <div class="img-title">Creative Endgame Vending &amp; Cells</div>
+              <div class="img-desc">Ultimate goal: Creative Tank, Creative Energy Cell, and Creative Jetpack.</div>
+            </div>
+          </div>
+
+          <h3>1. Galacticraft &amp; Extra Planets Space Ladder</h3>
+          <ol>
+            <li><strong>The Moon (Tier 1 Rocket):</strong> Equip Oxygen Mask, Gear, Tanks, and Parachute. Mine <strong>Meteoric Iron</strong> and defeat the Moon Skeleton Boss for the <strong>Tier 2 Rocket Schematic</strong>.</li>
+            <li><strong>Mars (Tier 2 Rocket):</strong> Mine <strong>Desh</strong>, defeat the Mars Creeper Boss, and obtain the <strong>Tier 3 Rocket Schematic</strong>.</li>
+            <li><strong>Asteroids &amp; Extra Planets (Tiers 3 to 10):</strong> Collect <strong>Titanium</strong> &amp; <strong>Ilmenite</strong>, craft <strong>Thermal Padding (Tiers 1–4)</strong>, and explore Jupiter, Saturn, Uranus, Neptune, and Pluto.</li>
+          </ol>
+
+          <h3>2. The End, Applied Energistics 2 (AE2) &amp; Mekanism Fusion</h3>
+          <ul>
+            <li><strong>The End Dimension:</strong> Slay the <strong>Ender Dragon</strong> and explore End Cities for <strong>Shulker Shells</strong> and <strong>Elytra</strong>.</li>
+            <li><strong>Applied Energistics 2 (AE2):</strong> Build an <strong>ME Controller</strong>, <strong>ME Drives</strong> with 64k Storage Cells, and <strong>Molecular Assemblers</strong> for 1-click autocrafting.</li>
+            <li><strong>Full Mekanism &amp; Fusion Reactor:</strong> Run 5x Ore Multiplication chains, mine automatically with the <strong>Digital Miner</strong>, and inject Deuterium + Tritium into a <strong>Fusion Reactor</strong> for millions of RF/t.</li>
+            <li><strong>Mystical Agriculture &amp; Creative Endgame:</strong> Grow Supremium Essence and combine ultimate space/magic/tech components to craft the <strong>Creative Energy Cell</strong> and <strong>Creative Fluid Tank</strong>!</li>
+          </ul>
+
+          <div class="bottom-nav">
+            <button class="dark-btn" onclick="openPage('page-age4')">⬅ Page 6: Age 4</button>
+            <span style="color:#888888; font-size:13px;">Page 7 of 10 — Age 5</span>
+            <button class="dark-btn" onclick="openPage('page-worldgen')">Next: Page 8 (World Generation &amp; Ores) ➔</button>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE 8: WORLD GEN & ORES ==================== -->
+        <div id="page-worldgen" class="wiki-page">
+          <div class="page-top">
+            <h2 class="mc-title" style="font-size: 19px;">Page 8: World Generation &amp; Ore Staging</h2>
+            <div>
+              <button class="dark-btn" onclick="openPage('page-age5')">⬅ Age 5</button>
+              <button class="dark-btn" onclick="openPage('page-mobs')">Next: Mobs &amp; Bosses ➔</button>
+            </div>
+          </div>
+
+          <p>SevTech: Ages uses <strong>OreStages</strong> + <strong>Geolosys</strong> + <strong>Quark Realistic</strong> terrain generation. Before you reach the required Age, unresearched ore blocks are disguised as plain Stone, Andesite, Diorite, or Granite—and mining them early only drops Cobblestone!</p>
+
+          <div class="img-grid">
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 8.1</span><span>🪨 [Geolosys Surface Sample]</span></div>
+              <div class="img-title">Geolosys Surface Sample &amp; Pluton</div>
+              <div class="img-desc">Small surface pebbles indicate a massive 30-to-80 block ore vein directly below.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 8.2</span><span>🟣 [Darklands Biome]</span></div>
+              <div class="img-title">AbyssalCraft Darklands Biome</div>
+              <div class="img-desc">Essential Age 0 biome for Darklands Oak, Abyssal Stone &amp; Shadow Gems.</div>
+            </div>
+          </div>
+
+          <h3>Complete Stage-by-Stage Ore Unlock Table</h3>
+          <table>
+            <tr>
+              <th>Age Unlocked</th>
+              <th>Ore / Mineral Name</th>
+              <th>Geolosys Surface Sample</th>
+              <th>Y-Level Depth</th>
+              <th>Primary Uses</th>
+            </tr>
+            <tr>
+              <td><strong>Age 0</strong></td>
+              <td>Rock Crystal, Aquamarine, Coralium</td>
+              <td>None / River Shale</td>
+              <td>Y=1–15 / Rivers</td>
+              <td>AbyssalCraft &amp; future Astral Sorcery</td>
+            </tr>
+            <tr>
+              <td><strong>Age 1</strong></td>
+              <td>Copper (Malachite / Azurite)</td>
+              <td>Green/Blue Copper Sample</td>
+              <td>Y=35–65</td>
+              <td>Smeltery parts, Bronze alloy, wires</td>
+            </tr>
+            <tr>
+              <td><strong>Age 1</strong></td>
+              <td>Tin (Cassiterite / Teallite)</td>
+              <td>Gray/White Tin Sample</td>
+              <td>Y=45–70</td>
+              <td>Alloying Bronze (3 Copper + 1 Tin)</td>
+            </tr>
+            <tr>
+              <td><strong>Age 1</strong></td>
+              <td>Lapis Lazuli &amp; Quartz</td>
+              <td>Blue / White Crystal Sample</td>
+              <td>Y=15–45</td>
+              <td>Astral Sorcery, dyes, early sensors</td>
+            </tr>
+            <tr>
+              <td><strong>Age 2</strong></td>
+              <td>Iron (Hematite / Limonite)</td>
+              <td>Rusty Red/Brown Sample</td>
+              <td>Y=25–60</td>
+              <td>Anvils, buckets, Steel, Blood Magic</td>
+            </tr>
+            <tr>
+              <td><strong>Age 2</strong></td>
+              <td>Gold</td>
+              <td>Gold Nugget Sample</td>
+              <td>Y=10–35</td>
+              <td>Astral lenses, clocks, Tinkers' casts</td>
+            </tr>
+            <tr>
+              <td><strong>Age 2</strong></td>
+              <td>Octine, Syrmorite, Valonite</td>
+              <td>Betweenlands Dimension</td>
+              <td>Betweenlands Caves</td>
+              <td>Betweenlands armor, buckets, tools</td>
+            </tr>
+            <tr>
+              <td><strong>Age 3</strong></td>
+              <td>Coal (Bituminous / Anthracite)</td>
+              <td>Black Coal Sample</td>
+              <td>Y=40–75</td>
+              <td>Coke Oven, Coal Coke, Creosote Oil</td>
+            </tr>
+            <tr>
+              <td><strong>Age 3</strong></td>
+              <td>Redstone (Cinnabar)</td>
+              <td>Bright Red Sample</td>
+              <td>Y=5–25</td>
+              <td>Circuits, Repeaters, RF machinery</td>
+            </tr>
+            <tr>
+              <td><strong>Age 3</strong></td>
+              <td>Bauxite (Aluminum)</td>
+              <td>Tan/Orange Sample</td>
+              <td>Y=45–75</td>
+              <td>Aluminum ingots, wires, aircraft/rockets</td>
+            </tr>
+            <tr>
+              <td><strong>Age 3</strong></td>
+              <td>Lead, Silver &amp; Nickel</td>
+              <td>Galena / Pentlandite Sample</td>
+              <td>Y=15–45</td>
+              <td>Constantan, Electrum, Batteries</td>
+            </tr>
+            <tr>
+              <td><strong>Age 3</strong></td>
+              <td>Uranium (Autunite)</td>
+              <td>Yellow-Green Sample</td>
+              <td>Y=10–35</td>
+              <td>Thermoelectric Generators &amp; Reactors</td>
+            </tr>
+            <tr>
+              <td><strong>Age 4</strong></td>
+              <td>Osmium &amp; Platinum</td>
+              <td>Light Blue / Shiny Sample</td>
+              <td>Y=10–40</td>
+              <td>Mekanism machines &amp; catalysts</td>
+            </tr>
+            <tr>
+              <td><strong>Age 5</strong></td>
+              <td>Diamond &amp; Emerald</td>
+              <td>Kimberlite / Beryl Sample</td>
+              <td>Y=5–20</td>
+              <td>AE2 processors, rockets, Void Miners</td>
+            </tr>
+          </table>
+
+          <p><strong>Biome Heat Tip:</strong> Walking <strong>North</strong> leads toward snowy Taigas and Tundras, while walking <strong>South</strong> leads toward Savannas, Deserts, Darklands, and Jungles.</p>
+
+          <div class="bottom-nav">
+            <button class="dark-btn" onclick="openPage('page-age5')">⬅ Page 7: Age 5</button>
+            <span style="color:#888888; font-size:13px;">Page 8 of 10 — World &amp; Ores</span>
+            <button class="dark-btn" onclick="openPage('page-mobs')">Next: Page 9 (Mobs &amp; Bosses) ➔</button>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE 9: MOBS & BOSSES ==================== -->
+        <div id="page-mobs" class="wiki-page">
+          <div class="page-top">
+            <h2 class="mc-title" style="font-size: 19px;">Page 9: Mob Appearances &amp; Bosses</h2>
+            <div>
+              <button class="dark-btn" onclick="openPage('page-worldgen')">⬅ World &amp; Ores</button>
+              <button class="dark-btn" onclick="openPage('page-guides')">Next: Guides &amp; Commands ➔</button>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <strong>Why Are There No Creepers in Age 0?</strong> Using the <strong>MobStages</strong> mod, SevTech prevents advanced vanilla and modded monsters from spawning until you reach the appropriate Age—protecting early primitive bases from Creeper explosions before you even have Iron!
+          </div>
+
+          <div class="img-grid">
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 9.1</span><span>🐃 [Totemic Buffalo]</span></div>
+              <div class="img-title">Totemic Buffalo (Age 0)</div>
+              <div class="img-desc">Summoned via the Buffalo Dance ritual; drops Buffalo Hide &amp; Teeth.</div>
+            </div>
+            <div class="img-slot">
+              <div class="img-frame"><span class="img-tag">IMAGE AREA 9.2</span><span>💥 [Creeper Unlock]</span></div>
+              <div class="img-title">Creeper &amp; Skeleton Unlock (Age 1–2)</div>
+              <div class="img-desc">Skeletons unlock in Age 1; Creepers and Endermen unlock in Age 2!</div>
+            </div>
+          </div>
+
+          <h3>Stage-by-Stage Mob &amp; Boss Unlock Table</h3>
+          <table>
+            <tr>
+              <th>Age</th>
+              <th>Hostile Mobs Unlocked</th>
+              <th>Passive / Tameable Mobs</th>
+              <th>Major Bosses &amp; Mini-Bosses</th>
+            </tr>
+            <tr>
+              <td><strong>Age 0</strong></td>
+              <td>Zombies, Spiders, Shadow Creatures, Shadow Beasts, Lesser Shoggoths</td>
+              <td>Cows, Pigs, Sheep, Chickens, Horses, Wolves, Wild Dogs, Bears, Buffaloes</td>
+              <td><strong>Shadow Monster</strong> (Darklands)</td>
+            </tr>
+            <tr>
+              <td><strong>Age 1</strong></td>
+              <td>Skeletons, Strays, Husks, Zombie Villagers, Slime</td>
+              <td>Donkeys, Llamas, Ocelots, Parrots, Squid</td>
+              <td><strong>Abyssal Zombie / Coralium Infested</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Age 2</strong></td>
+              <td><strong>Creepers</strong>, <strong>Endermen</strong>, Witches, Cave Spiders, Swamp Hags, Wights, Peat Mummies</td>
+              <td>Twilight Deer, Bighorn Sheep, Fireflies</td>
+              <td><strong>Naga, Twilight Lich, Minoshroom, Hydra, Ur-Ghast, Snow Queen, Primordial Malevolence</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Age 3</strong></td>
+              <td>Blazes, Ghasts, Magma Cubes, Wither Skeletons, Zombie Pigmen (Nether access)</td>
+              <td>Villager Engineers &amp; Machinists</td>
+              <td><strong>The Wither</strong> &amp; <strong>Chagaroth (Dreadlands)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Age 4</strong></td>
+              <td>Cyber/Drone Entities, High-Tier Elemental Mobs</td>
+              <td>PneumaticCraft Amadron Drones</td>
+              <td><strong>Jzahar (Omothol)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Age 5</strong></td>
+              <td>Shulkers, Evolved Space Zombies, Evolved Space Skeletons, Evolved Space Creepers</td>
+              <td>Space Villagers (Moon)</td>
+              <td><strong>Ender Dragon</strong>, <strong>Evolved Skeleton Boss</strong>, <strong>Evolved Creeper Boss</strong>, <strong>Extra Planets Bosses</strong></td>
+            </tr>
+          </table>
+
+          <h3>Notable Creature Tips</h3>
+          <ul>
+            <li><strong>Bears &amp; Bear Claw Paxel:</strong> Killing a Black or Grizzly Bear in Age 0/1 can drop <strong>Bear Claws</strong>, which craft into a fast multi-tool paxel!</li>
+            <li><strong>Wild Dogs:</strong> Found in forests and plains in Age 0; defeat them for pelts to craft speed-boosting <strong>Wild Dog Boots</strong>.</li>
+            <li><strong>Witches (Age 2+):</strong> Once Witches unlock in Age 2, they become a reliable source of early Redstone Dust and Glowstone Dust before Age 3 mining!</li>
+          </ul>
+
+          <div class="bottom-nav">
+            <button class="dark-btn" onclick="openPage('page-worldgen')">⬅ Page 8: World &amp; Ores</button>
+            <span style="color:#888888; font-size:13px;">Page 9 of 10 — Mobs &amp; Bosses</span>
+            <button class="dark-btn" onclick="openPage('page-guides')">Next: Page 10 (Guides, Commands &amp; Tips) ➔</button>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE 10: GUIDES & COMMANDS ==================== -->
+        <div id="page-guides" class="wiki-page">
+          <div class="page-top">
+            <h2 class="mc-title" style="font-size: 19px;">Page 10: Guides, Commands &amp; Pro Tips</h2>
+            <div>
+              <button class="dark-btn" onclick="openPage('page-mobs')">⬅ Mobs &amp; Bosses</button>
+              <button class="dark-btn" onclick="openPage('page-home')">Back to Home 🏠</button>
+            </div>
+          </div>
+
+          <h3>1. Essential Survival Tips &amp; Keybinds</h3>
+          <table>
+            <tr>
+              <th>Action / Mechanic</th>
+              <th>Keybind / Trigger</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>Open Advancements Tree</td>
+              <td><code>L</code></td>
+              <td>Shows every required task to advance to the next Age.</td>
+            </tr>
+            <tr>
+              <td>Carry Chests / Animals (Carry On)</td>
+              <td><code>Shift + Right-Click</code></td>
+              <td>Picks up full Chests, Crates, Furnaces, or small mobs with empty hands.</td>
+            </tr>
+            <tr>
+              <td>Hitch / Unhitch Horse Cart</td>
+              <td><code>R</code></td>
+              <td>Attaches AstikorCarts while mounted on a horse or donkey.</td>
+            </tr>
+            <tr>
+              <td>Vein-Mining (OreExcavation)</td>
+              <td><code>~</code> (Grave Key)</td>
+              <td>Harvests connected logs or ore veins rapidly when hunger allows.</td>
+            </tr>
+            <tr>
+              <td>Bookmark Item in JEI</td>
+              <td><code>A</code></td>
+              <td>Pins item recipe to the left screen edge.</td>
+            </tr>
+            <tr>
+              <td>Nutrition Bonus Hearts</td>
+              <td>Eat 5 Food Groups</td>
+              <td>Keeping Protein, Veggies, Fruit, Grain &amp; Dairy high grants +10 extra hearts!</td>
+            </tr>
+          </table>
+
+          <h3>2. Admin, Co-op &amp; Stage Recovery Commands</h3>
+          <table>
+            <tr>
+              <th>Command</th>
+              <th>What It Does</th>
+            </tr>
+            <tr>
+              <td><code>/together invite &lt;PlayerName&gt;</code></td>
+              <td>Links two players in a team so all Age advancements and stages sync automatically!</td>
+            </tr>
+            <tr>
+              <td><code>/gamestage add &lt;Player&gt; age1</code></td>
+              <td>Manually grants a specific Age stage (<code>tutorial</code>, <code>age0</code>, <code>age1</code>, <code>age2</code>, <code>age3</code>, <code>age4</code>, <code>age5</code>).</td>
+            </tr>
+            <tr>
+              <td><code>/gamestage info &lt;Player&gt;</code></td>
+              <td>Lists all unlocked GameStages currently active on a player.</td>
+            </tr>
+            <tr>
+              <td><code>/advancement grant &lt;Player&gt; through sevtech:age1/root</code></td>
+              <td>Unlocks all advancements up to the root of Age 1 (replace <code>age1</code> with <code>age2</code>–<code>age5</code>).</td>
+            </tr>
+            <tr>
+              <td><code>/geolosys reload</code></td>
+              <td>Reloads Geolosys ore generation configuration.</td>
+            </tr>
+          </table>
+
+          <h3>3. Recommended JVM Arguments (6 GB – 8 GB RAM)</h3>
+          <div class="tip-box" style="font-family: monospace; font-size: 12.5px; word-break: break-all;">
+            -XX:+UseG1GC -Dsun.rmi.dgc.server.gcInterval=2147483646 -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M
+          </div>
+
+          <h3>4. Complete Major Modpack List</h3>
+          <div class="grid-2">
+            <div class="box" style="margin-bottom: 0;">
+              <div class="box-header">Tech, Storage &amp; Space Mods</div>
+              <div class="box-body">
+                <ul style="margin-bottom: 0;">
+                  <li><strong>Primal Tech &amp; Horse Power</strong> (Age 0–1)</li>
+                  <li><strong>Better With Mods</strong> (Age 1–2 Mechanical)</li>
+                  <li><strong>Tinkers' Construct &amp; Constructs Armory</strong> (Age 1–5)</li>
+                  <li><strong>Immersive Engineering &amp; Immersive Petroleum</strong> (Age 3–4)</li>
+                  <li><strong>PneumaticCraft: Repressurized</strong> (Age 4)</li>
+                  <li><strong>Industrial Foregoing &amp; Environmental Tech</strong> (Age 4–5)</li>
+                  <li><strong>Mekanism &amp; Applied Energistics 2</strong> (Age 4–5)</li>
+                  <li><strong>Galacticraft &amp; Extra Planets</strong> (Age 5)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="box" style="margin-bottom: 0;">
+              <div class="box-header">Magic, Dimensions &amp; World Mods</div>
+              <div class="box-body">
+                <ul style="margin-bottom: 0;">
+                  <li><strong>Totemic &amp; AbyssalCraft</strong> (Age 0–4)</li>
+                  <li><strong>Astral Sorcery &amp; Blood Magic</strong> (Age 1–4)</li>
+                  <li><strong>The Betweenlands</strong> (Age 2 Dimension)</li>
+                  <li><strong>The Twilight Forest</strong> (Age 2 Dimension)</li>
+                  <li><strong>Geolosys &amp; Quark</strong> (Realistic World &amp; Ore Veins)</li>
+                  <li><strong>GameStages, OreStages, ItemStages, MobStages</strong></li>
+                  <li><strong>Together Forever</strong> (Multiplayer Co-op Sync)</li>
+                  <li><strong>Antique Atlas &amp; JourneyMap</strong> (Staged Mapping)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-nav">
+            <button class="dark-btn" onclick="openPage('page-mobs')">⬅ Page 9: Mobs &amp; Bosses</button>
+            <span style="color:#888888; font-size:13px;">Page 10 of 10 — Complete!</span>
+            <button class="dark-btn" onclick="openPage('page-home')">Return to Page 1 (Home) 🏠</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       SIMPLE VANILLA JAVASCRIPT (ONLY PAGE SWITCHING)
+       ========================================= -->
+  <script>
+    function openPage(pageId) {
+      var pages = document.getElementsByClassName("wiki-page");
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove("active");
+      }
+      document.getElementById(pageId).classList.add("active");
+
+      var buttons = document.querySelectorAll("[data-page]");
+      for (var j = 0; j < buttons.length; j++) {
+        if (buttons[j].getAttribute("data-page") === pageId) {
+          buttons[j].classList.add("active");
+        } else {
+          buttons[j].classList.remove("active");
+        }
+      }
+
+      window.scrollTo(0, 0);
+    }
+  </script>
+
+</body>
+</html>
